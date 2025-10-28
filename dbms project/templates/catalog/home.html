@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Library Management</h1>
+
+<h2>New Books</h2>
+<div class="grid">
+  {% for b in new_books %}
+  <div class="card" data-tooltip="book" data-title="{{ b.title }}" data-author="{{ b.author }}" data-publisher="{{ b.publisher }}" data-genre="{{ b.genre }}" data-available="{{ b.available }}">
+    <div><strong>{{ b.title }}</strong></div>
+    <div class="muted">by {{ b.author }}</div>
+    <div class="muted">{{ b.publisher }}</div>
+    <div class="muted">Genre: {{ b.genre }}</div>
+    <div class="muted">Available: {{ b.available}}</div>
+    {% if user.is_authenticated %}
+      <a class="btn" href="{% url 'borrow_book' b.book_id %}">Borrow</a>
+    {% endif %}
+  </div>
+  {% empty %}
+  <div class="card">No books yet.</div>
+  {% endfor %}
+  </div>
+
+<h2>New Research Papers</h2>
+<div class="grid">
+  {% for r in new_rps %}
+  <div class="card">
+    <div><strong>{{ r.title }}</strong></div>
+    <div class="muted">Domain: {{ r.domain }}</div>
+    <div class="muted">Conf: {{ r.publishing_conference }}</div>
+  </div>
+  {% empty %}
+  <div class="card">No research papers yet.</div>
+  {% endfor %}
+  </div>
+
+<h2>New PYQs</h2>
+<div class="grid">
+  {% for p in new_pyqs %}
+  <div class="card">
+    <div><strong>{{ p.subject }}</strong> — {{ p.exam }} ({{ p.year }})</div>
+    <div class="muted">{{ p.institute_name }}</div>
+  </div>
+  {% empty %}
+  <div class="card">No PYQs yet.</div>
+  {% endfor %}
+  </div>
+{% endblock %}
+

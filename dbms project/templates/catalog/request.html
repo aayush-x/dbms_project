@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Request Item</h1>
+<form method="post">
+  {% csrf_token %}
+  <p><label>Type</label><br>
+  <select name="item_type">
+    <option value="Book">Book</option>
+    <option value="ResearchPaper">Research Paper</option>
+    <option value="Pyq">PYQ</option>
+  </select></p>
+  <p><label>Title</label><br>
+  <input type="text" name="title" required /></p>
+  <p><label>Author</label><br>
+  <input type="text" name="author" /></p>
+  <p><label>Notes</label><br>
+  <textarea name="notes"></textarea></p>
+  <button class="btn" type="submit">Submit</button>
+</form>
+{% endblock %}
+

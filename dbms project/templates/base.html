@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library MS</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <script defer src="{% static 'tooltip.js' %}"></script>
+  </head>
+  <body>
+    <header class="glass header">
+      <div>
+        <a href="/" class="brand"><strong>Library MS</strong></a>
+        <nav class="nav">
+          <a href="/catalog/">Catalog</a>
+          {% if user.is_authenticated %}
+            <a href="/member/">Member Dashboard</a>
+          {% endif %}
+          <a href="/admin/">Admin</a>
+        </nav>
+      </div>
+      <div>
+        {% if user.is_authenticated %}
+          <span class="muted">Hi, {{ user.username }}</span>
+          <a class="btn secondary" href="/accounts/logout/">Logout</a>
+        {% else %}
+          <a class="btn secondary" href="/accounts/login/">Login</a>
+          <a class="btn" href="/accounts/register/">Sign up</a>
+        {% endif %}
+      </div>
+    </header>
+    <main class="glass container">
+      {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="msg {{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+ </html>
+
+

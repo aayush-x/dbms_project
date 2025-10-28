@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Member Dashboard</h1>
+
+<h2>Borrowed Books</h2>
+<ul>
+  {% for r in borrows %}
+  <li>{{ r.book.title }} — Borrowed on {{ r.borrow_date }}
+    <a href="/return/{{ r.id }}/">Return</a>
+  </li>
+  {% empty %}
+  <li>No current borrows</li>
+  {% endfor %}
+</ul>
+
+<h2>Notifications</h2>
+<ul>
+  {% for n in notifications %}
+  <li>{{ n.message }} ({{ n.created_at }})</li>
+  {% empty %}
+  <li>No notifications</li>
+  {% endfor %}
+</ul>
+
+<h2>Fines Due</h2>
+<ul>
+  {% for f in fines %}
+  <li>{{ f.amount }} — {{ f.reason }}</li>
+  {% empty %}
+  <li>No fines due</li>
+  {% endfor %}
+</ul>
+
+<p>
+  <a class="btn" href="/request/">Request an item</a>
+  <a class="btn secondary" href="/feedback/">Submit feedback</a>
+  <a class="btn secondary" href="/catalog/">Browse catalog</a>
+</p>
+{% endblock %}
+

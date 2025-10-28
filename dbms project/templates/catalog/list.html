@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Catalog</h1>
+
+<form method="get" style="margin-bottom:12px;">
+  <input type="text" name="q" placeholder="Search..." value="{{ request.GET.q }}" />
+  <input type="text" name="author" placeholder="Author" value="{{ request.GET.author }}" />
+  <input type="text" name="publisher" placeholder="Publisher" value="{{ request.GET.publisher }}" />
+  <input type="text" name="genre" placeholder="Genre" value="{{ request.GET.genre }}" />
+  <select name="type">
+    <option value="">All</option>
+    <option value="Book" {% if request.GET.type == 'Book' %}selected{% endif %}>Book</option>
+    <option value="ResearchPaper" {% if request.GET.type == 'ResearchPaper' %}selected{% endif %}>Research Paper</option>
+    <option value="Pyq" {% if request.GET.type == 'Pyq' %}selected{% endif %}>PYQ</option>
+  </select>
+  <button type="submit">Filter</button>
+  <a class="btn secondary" href="?">Clear</a>
+  <a class="btn secondary" href="/">Home</a>
+</form>
+
+<details style="margin-bottom:12px;">
+  <summary>More filters: Research Papers</summary>
+  <form method="get" style="margin-top:8px;">
+    <input type="hidden" name="type" value="ResearchPaper" />
+    <input type="text" name="q" placeholder="Search title/authors" value="{{ request.GET.q }}" />
+    <input type="text" name="rp_domain" placeholder="Domain" value="{{ request.GET.rp_domain }}" />
+    <input type="text" name="rp_conference" placeholder="Conference" value="{{ request.GET.rp_conference }}" />
+    <input type="text" name="rp_authors" placeholder="Authors" value="{{ request.GET.rp_authors }}" />
+    <button type="submit">Apply</button>
+  </form>
+  <a class="btn secondary" href="?type=ResearchPaper">Reset</a>
+  <a class="btn secondary" href="?">Clear all</a>
+  </details>
+
+<details style="margin-bottom:12px;">
+  <summary>More filters: PYQs</summary>
+  <form method="get" style="margin-top:8px;">
+    <input type="hidden" name="type" value="Pyq" />
+    <input type="text" name="q" placeholder="Search title/subject" value="{{ request.GET.q }}" />
+    <input type="text" name="pyq_exam" placeholder="Exam" value="{{ request.GET.pyq_exam }}" />
+    <input type="text" name="pyq_subject" placeholder="Subject" value="{{ request.GET.pyq_subject }}" />
+    <input type="text" name="pyq_institute" placeholder="Institute" value="{{ request.GET.pyq_institute }}" />
+    <input type="number" name="pyq_year" placeholder="Year" value="{{ request.GET.pyq_year }}" />
+    <button type="submit">Apply</button>
+  </form>
+  <a class="btn secondary" href="?type=Pyq">Reset</a>
+  <a class="btn secondary" href="?">Clear all</a>
+  </details>
+
+<h2>Books</h2>
+<div class="grid">
+  {% for b in books %}
+  <div class="card" data-tooltip="book" data-title="{{ b.title }}" data-author="{{ b.author }}" data-publisher="{{ b.publisher }}" data-genre="{{ b.genre }}" data-available="{{ b.available }}">
+    <div><strong>{{ b.title }}</strong> <span class="muted">({{ b.book_id }})</span></div>
+    <div class="muted">{{ b.genre }} | {{ b.publisher }}</div>
+    <div class="muted">by {{ b.author }}</div>
+    <div class="muted">Available: {{ b.available }}</div>
+    {% if user.is_authenticated %}
+      <a class="btn" href="/borrow/{{ b.book_id }}/">Borrow</a>
+    {% endif %}
+  </div>
+  {% empty %}
+  <div class="card">No books match.</div>
+  {% endfor %}
+  </div>
+
+<h2>Research Papers</h2>
+<div class="grid">
+  {% for r in rps %}
+  <div class="card">
+    <div><strong>{{ r.title }}</strong></div>
+    <div class="muted">{{ r.domain }} | {{ r.publishing_conference }}</div>
+  </div>
+  {% empty %}
+  <div class="card">No research papers match.</div>
+  {% endfor %}
+  </div>
+
+<h2>PYQs</h2>
+<div class="grid">
+  {% for p in pyqs %}
+  <div class="card">
+    <div><strong>{{ p.subject }}</strong> — {{ p.exam }} — {{ p.year }}</div>
+    <div class="muted">{{ p.institute_name }}</div>
+  </div>
+  {% empty %}
+  <div class="card">No PYQs match.</div>
+  {% endfor %}
+  </div>
+{% endblock %}

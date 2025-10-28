@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Member Registration</h1>
+<form method="post">
+  {% csrf_token %}
+  <p><label>Username</label><br><input type="text" name="username" required /></p>
+  <p><label>Email</label><br><input type="email" name="email" /></p>
+  <p><label>Password</label><br><input type="password" name="password" required /></p>
+  <button class="btn" type="submit">Register</button>
+</form>
+{% endblock %}
+
